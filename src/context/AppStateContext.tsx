@@ -1446,7 +1446,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         { name: matchedTenant.name, customDomain: matchedTenant.customDomain },
         window.location.pathname === '/' ? '/store' : undefined,
       );
-    } else if (queryDomain && window.location.pathname !== '/store') {
+    } else if (
+      window.location.pathname === '/' ||
+      (queryDomain && window.location.pathname !== '/store')
+    ) {
       navigate('/store');
     }
   }, [tenants, activeStoreKey, switchStoreWorkspace, navigate]);
